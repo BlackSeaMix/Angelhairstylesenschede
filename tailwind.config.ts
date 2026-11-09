@@ -11,7 +11,7 @@ export default {
       colors: {
         primary: "#f8e7b8",
         cream: "#f8f7a8",
-        brandYellow: "#f8b7e8",
+        brandYellow: "#facdef",
         ink: "#2B2640",
         haloPeach: "#f8d7c8",
         haloPink: "#f8c7d8",

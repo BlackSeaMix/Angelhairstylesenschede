@@ -124,7 +124,7 @@ export default function Home() {
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,#f8f7a8,#f8e7b8,#f8d7c8,#f8c7d8,#f8b7e8)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,#f8f7a8,#f8e7b8,#f8d7c8,#f8c7d8,#facdef)]" />
         {/*
           Optional: a brand image can go here as an absolutely-positioned
           layer (see CLAUDE.md history / README for the pattern used on past
