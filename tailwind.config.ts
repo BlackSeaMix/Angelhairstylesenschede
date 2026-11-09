@@ -9,10 +9,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#F3E1D8",
-        cream: "#F7F3EA",
-        brandYellow: "#E8A87C",
-        ink: "#121212",
+        primary: "#f8e7b8",
+        cream: "#f8f7a8",
+        brandYellow: "#f8b7e8",
+        ink: "#2B2640",
+        haloPeach: "#f8d7c8",
+        haloPink: "#f8c7d8",
       },
     },
   },

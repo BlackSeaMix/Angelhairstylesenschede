@@ -4,14 +4,14 @@
 // details. Don't invent plausible-looking data for a real business (address,
 // phone, prices); leave it as "TBD" until confirmed rather than guessing.
 
-export const SHOP_NAME = "[Business Name]";
-export const TAGLINE = "[Short tagline]";
+export const SHOP_NAME = "Angel Hairstyles";
+export const TAGLINE = "Hairstyling with a heavenly touch";
 export const HERO_EYEBROW = "Book your appointment online";
-export const HERO_DESCRIPTION = `${SHOP_NAME} is [one or two sentences describing the business and its services].`;
+export const HERO_DESCRIPTION = `${SHOP_NAME} is a neighborhood hair salon in Enschede, where every visit is treated like a little piece of heaven.`;
 
-export const PHONE_DISPLAY = "[PHONE — TBD]";
-export const PHONE_TEL = "tel:+10000000000";
-export const ADDRESS = "[ADDRESS — TBD]";
+export const PHONE_DISPLAY = "06 16 50 99 84";
+export const PHONE_TEL = "tel:+31616509984";
+export const ADDRESS = "Pathmossingel 1E, 7513 CA Enschede";
 
 export const SERVICE_CATEGORIES: {
   category: string;
@@ -47,13 +47,13 @@ export const GALLERY_ITEMS: { src: string | null; alt: string }[] = [
 ];
 
 export const HOURS = [
-  { day: "Monday", time: "TBD" },
-  { day: "Tuesday", time: "TBD" },
-  { day: "Wednesday", time: "TBD" },
-  { day: "Thursday", time: "TBD" },
-  { day: "Friday", time: "TBD" },
-  { day: "Saturday", time: "TBD" },
-  { day: "Sunday", time: "TBD" },
+  { day: "Monday", time: "Closed" },
+  { day: "Tuesday", time: "10am–6pm" },
+  { day: "Wednesday", time: "10am–6pm" },
+  { day: "Thursday", time: "10am–6pm" },
+  { day: "Friday", time: "10am–6pm" },
+  { day: "Saturday", time: "10am–5pm" },
+  { day: "Sunday", time: "Closed" },
 ];
 
 export const REVIEWS: { quote: string; name: string }[] = [];
