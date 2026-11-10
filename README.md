@@ -21,12 +21,6 @@ The "Book Now" section posts to `app/api/book/route.ts`, which creates an event 
 
 Without these set, the form still works but bookings are only logged server-side (no calendar event created), and the visitor sees a "call us instead" message.
 
-### Preventing double-bookings
-
-Picking a date fetches real availability from `app/api/availability/route.ts` (a Google Calendar `freeBusy` query) and the time dropdown shows already-booked slots as disabled, labeled "(Booked)". That's a UX hint, not the actual guard — `app/api/book/route.ts` re-checks the exact slot against the calendar immediately before creating the event, so two people racing to book the same slot within seconds of each other still can't both succeed; the second request gets a 409 with a "pick another slot" message. Bookable hours, slot interval, and appointment length are `BOOKING_HOURS` / `BOOKING_SLOT_MINUTES` / `BOOKING_DURATION_MINUTES` in `app/content.ts` — tune to the real salon's schedule.
-
-On a successful booking, the page shows an **"Add to Google Calendar"** link (a pre-filled `calendar.google.com/calendar/render` URL, built client-side in `app/page.tsx`) so the visitor can add the appointment to their own calendar in one click. This is deliberately not done via Calendar API attendee invites — Google rejects those from a bare service account without Domain-Wide Delegation of Authority, which only exists for Google Workspace, not the personal Gmail calendars this template targets.
-
 ### One-time Google Calendar setup
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), create a project (or reuse one) and enable the **Google Calendar API**.
@@ -41,7 +35,7 @@ On a successful booking, the page shows an **"Add to Google Calendar"** link (a 
 npm run test:calendar
 ```
 
-Books a single slot and confirms it lands as a real event on the calendar, books two more and confirms each lands separately, then confirms `/api/availability` correctly reports all three booked slots as unavailable (and an untouched slot as still available), before deleting the test events again. Needs `.env.local` set up per above — targets `http://localhost:3000` by default (run `npm run dev` in another terminal first), or point it elsewhere with `TEST_URL=https://your-deployment.vercel.app npm run test:calendar`.
+Submits a real test booking to `/api/book`, confirms the event actually landed on the calendar via the Calendar API, then deletes it again. Needs `.env.local` set up per above — targets `http://localhost:3000` by default (run `npm run dev` in another terminal first), or point it elsewhere with `TEST_URL=https://your-deployment.vercel.app npm run test:calendar`.
 
 This is an integration test, not a unit test — it makes real network calls and needs real credentials, so it's not wired into any CI. Run it manually after setup, after rotating the service account key, or whenever you want to confirm the calendar integration specifically still works.
 

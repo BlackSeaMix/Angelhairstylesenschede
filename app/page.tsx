@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Phone, MapPin, Clock, Menu, X, Star, Sparkles } from "lucide-react";
 import {
   SHOP_NAME,
@@ -12,7 +12,6 @@ import {
   ADDRESS,
   SERVICE_CATEGORIES,
   BOOKING_DEPOSIT_NOTE,
-  BOOKING_DURATION_MINUTES,
   GALLERY_ITEMS,
   HOURS,
   REVIEWS,
@@ -27,53 +26,11 @@ const NAV_LINKS = [
 ];
 
 type BookingStatus = "idle" | "submitting" | "success" | "error";
-type Slot = { time: string; available: boolean };
-
-function addToGoogleCalendarUrl(service: string, date: string, time: string): string {
-  const start = new Date(`${date}T${time}:00`);
-  const end = new Date(start.getTime() + BOOKING_DURATION_MINUTES * 60 * 1000);
-  const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-
-  const params = new URLSearchParams({
-    action: "TEMPLATE",
-    text: `${service} at ${SHOP_NAME}`,
-    dates: `${fmt(start)}/${fmt(end)}`,
-    details: `Booked via the ${SHOP_NAME} website.`,
-    location: ADDRESS,
-  });
-  return `https://calendar.google.com/calendar/render?${params.toString()}`;
-}
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [bookingStatus, setBookingStatus] = useState<BookingStatus>("idle");
   const [bookingError, setBookingError] = useState<string | null>(null);
-  const [bookingDate, setBookingDate] = useState("");
-  const [bookingTime, setBookingTime] = useState("");
-  const [slots, setSlots] = useState<Slot[]>([]);
-  const [slotsLoading, setSlotsLoading] = useState(false);
-  const [lastBooking, setLastBooking] = useState<{ service: string; date: string; time: string } | null>(null);
-
-  async function refreshSlots(date: string) {
-    if (!date) {
-      setSlots([]);
-      return;
-    }
-    setSlotsLoading(true);
-    try {
-      const res = await fetch(`/api/availability?date=${date}`);
-      const data = await res.json().catch(() => ({}));
-      setSlots(res.ok ? data.slots ?? [] : []);
-    } catch {
-      setSlots([]);
-    } finally {
-      setSlotsLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    refreshSlots(bookingDate);
-  }, [bookingDate]);
 
   async function handleBookingSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -99,22 +56,11 @@ export default function Home() {
 
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        // Someone may have just taken this slot — refresh so the picker
-        // reflects reality instead of letting the user retry the same one.
-        refreshSlots(bookingDate);
         throw new Error(body.error ?? "Something went wrong. Please call us instead.");
       }
 
       setBookingStatus("success");
-      setLastBooking({
-        service: String(data.get("service")),
-        date: bookingDate,
-        time: bookingTime,
-      });
       form.reset();
-      setBookingDate("");
-      setBookingTime("");
-      setSlots([]);
     } catch (err) {
       setBookingStatus("error");
       setBookingError(err instanceof Error ? err.message : "Something went wrong.");
@@ -337,32 +283,14 @@ export default function Home() {
             type="date"
             name="date"
             required
-            value={bookingDate}
-            min={new Date().toISOString().slice(0, 10)}
-            onChange={(e) => {
-              setBookingDate(e.target.value);
-              setBookingTime("");
-            }}
             className="bg-white text-ink placeholder:text-zinc-400 border border-zinc-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary"
           />
-          <select
+          <input
+            type="time"
             name="time"
             required
-            value={bookingTime}
-            onChange={(e) => setBookingTime(e.target.value)}
-            disabled={!bookingDate || slotsLoading}
-            className="bg-white text-ink placeholder:text-zinc-400 border border-zinc-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary disabled:text-ink/40"
-          >
-            <option value="" disabled>
-              {!bookingDate ? "Pick a date first" : slotsLoading ? "Loading times…" : "Select a time"}
-            </option>
-            {slots.map((slot) => (
-              <option key={slot.time} value={slot.time} disabled={!slot.available}>
-                {slot.time}
-                {!slot.available ? " (Booked)" : ""}
-              </option>
-            ))}
-          </select>
+            className="bg-white text-ink placeholder:text-zinc-400 border border-zinc-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary"
+          />
           <textarea
             name="notes"
             placeholder="Anything else we should know? (optional)"
@@ -378,20 +306,10 @@ export default function Home() {
             {bookingStatus === "submitting" ? "Sending…" : "Request Booking"}
           </button>
 
-          {bookingStatus === "success" && lastBooking && (
-            <div className="sm:col-span-2 text-center space-y-3">
-              <p className="text-sm text-emerald-600">
-                Thanks! We&apos;ve received your request and will confirm shortly.
-              </p>
-              <a
-                href={addToGoogleCalendarUrl(lastBooking.service, lastBooking.date, lastBooking.time)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-secondary text-ink text-sm font-semibold px-4 py-2 rounded-lg hover:brightness-95 transition-all duration-200"
-              >
-                + Add to Google Calendar
-              </a>
-            </div>
+          {bookingStatus === "success" && (
+            <p className="sm:col-span-2 text-sm text-emerald-600">
+              Thanks! We&apos;ve received your request and will confirm shortly.
+            </p>
           )}
           {bookingStatus === "error" && (
             <p className="sm:col-span-2 text-sm text-red-600">{bookingError}</p>
