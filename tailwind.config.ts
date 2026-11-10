@@ -9,12 +9,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#f8e7b8",
-        cream: "#f8f7a8",
-        brandYellow: "#facdef",
-        ink: "#2B2640",
-        haloPeach: "#f8d7c8",
-        haloPink: "#f8c7d8",
+        primary: "#C9A34E", // Halo gold
+        secondary: "#A9C6E3", // Seraph sky
+        tertiary: "#EED6CF", // Cherub blush
+        cream: "#FCF9F3", // Cloud white (background)
+        ink: "#2D3452", // Twilight ink (text / dark)
       },
     },
   },

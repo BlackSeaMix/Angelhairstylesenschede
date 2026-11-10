@@ -73,7 +73,7 @@ export default function Home() {
       <header className="sticky top-0 z-50 bg-cream/90 backdrop-blur border-b border-ink/10">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <a href="#" className="flex items-center gap-2 font-semibold text-lg tracking-tight">
-            <Sparkles className="h-5 w-5 text-brandYellow shrink-0" />
+            <Sparkles className="h-5 w-5 text-primary shrink-0" />
             {SHOP_NAME}
           </a>
 
@@ -87,7 +87,7 @@ export default function Home() {
 
           <a
             href={PHONE_TEL}
-            className="hidden md:inline-flex items-center gap-2 bg-brandYellow text-ink text-sm font-semibold px-4 py-2 rounded-lg shadow-sm shadow-black/20 hover:brightness-95 hover:shadow-md hover:shadow-black/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+            className="hidden md:inline-flex items-center gap-2 bg-primary text-ink text-sm font-semibold px-4 py-2 rounded-lg shadow-sm shadow-black/20 hover:brightness-95 hover:shadow-md hover:shadow-black/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
           >
             <Phone className="h-4 w-4" />
             {PHONE_DISPLAY}
@@ -124,7 +124,7 @@ export default function Home() {
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,#f8f7a8,#f8e7b8,#f8d7c8,#f8c7d8,#facdef)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,#FCF9F3,#EED6CF,#A9C6E3,#C9A34E)]" />
         {/*
           Optional: a brand image can go here as an absolutely-positioned
           layer (see CLAUDE.md history / README for the pattern used on past
@@ -145,13 +145,13 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="#booking"
-              className="inline-flex items-center gap-2 bg-brandYellow text-ink font-semibold px-6 py-3 rounded-lg shadow-sm shadow-black/20 hover:brightness-95 hover:shadow-md hover:shadow-black/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className="inline-flex items-center gap-2 bg-primary text-ink font-semibold px-6 py-3 rounded-lg shadow-sm shadow-black/20 hover:brightness-95 hover:shadow-md hover:shadow-black/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               Book Now
             </a>
             <a
               href="#services"
-              className="inline-flex items-center gap-2 bg-brandYellow text-ink font-semibold px-6 py-3 rounded-lg shadow-sm shadow-black/20 hover:brightness-95 hover:shadow-md hover:shadow-black/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className="inline-flex items-center gap-2 bg-primary text-ink font-semibold px-6 py-3 rounded-lg shadow-sm shadow-black/20 hover:brightness-95 hover:shadow-md hover:shadow-black/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               View Services
             </a>
@@ -167,7 +167,7 @@ export default function Home() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {SERVICE_CATEGORIES.map((group) => (
-            <div key={group.category} className="bg-primary border-2 border-brandYellow rounded-2xl p-6">
+            <div key={group.category} className="bg-tertiary border-2 border-primary rounded-2xl p-6">
               <h3 className="font-semibold text-ink mb-3">{group.category}</h3>
               <ul className="divide-y divide-black/10">
                 {group.items.map((item) => (
@@ -209,7 +209,7 @@ export default function Home() {
               <div
                 key={item.alt}
                 className={`aspect-square rounded-2xl flex flex-col items-center justify-center gap-3 ${
-                  ["bg-primary", "bg-haloPeach", "bg-haloPink", "bg-brandYellow"][i % 4]
+                  ["bg-primary", "bg-secondary", "bg-tertiary"][i % 3]
                 }`}
               >
                 <Sparkles className="h-8 w-8 text-ink/60" />
@@ -228,7 +228,7 @@ export default function Home() {
               <div key={review.quote} className="flex-1 max-w-sm mx-auto md:mx-0">
                 <div className="flex gap-1 mb-3 justify-center md:justify-start">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-brandYellow text-brandYellow" />
+                    <Star key={i} className="h-4 w-4 fill-primary text-primary" />
                   ))}
                 </div>
                 <p className="text-ink/80 mb-2">&ldquo;{review.quote}&rdquo;</p>
@@ -301,7 +301,7 @@ export default function Home() {
           <button
             type="submit"
             disabled={bookingStatus === "submitting"}
-            className="sm:col-span-2 inline-flex items-center justify-center gap-2 bg-brandYellow text-ink font-semibold px-6 py-3 rounded-lg shadow-sm shadow-black/20 hover:brightness-95 hover:shadow-md hover:shadow-black/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:translate-y-0 disabled:opacity-50 disabled:shadow-none"
+            className="sm:col-span-2 inline-flex items-center justify-center gap-2 bg-primary text-ink font-semibold px-6 py-3 rounded-lg shadow-sm shadow-black/20 hover:brightness-95 hover:shadow-md hover:shadow-black/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:translate-y-0 disabled:opacity-50 disabled:shadow-none"
           >
             {bookingStatus === "submitting" ? "Sending…" : "Request Booking"}
           </button>
@@ -326,7 +326,7 @@ export default function Home() {
         <div className="grid md:grid-cols-2 gap-12">
           <div>
             <h2 className="text-3xl font-semibold tracking-tight mb-6 flex items-center gap-3">
-              <Clock className="h-6 w-6 text-brandYellow" />
+              <Clock className="h-6 w-6 text-primary" />
               Opening Hours
             </h2>
             <ul className="divide-y divide-ink/10">
@@ -341,7 +341,7 @@ export default function Home() {
 
           <div id="contact">
             <h2 className="text-3xl font-semibold tracking-tight mb-6 flex items-center gap-3">
-              <MapPin className="h-6 w-6 text-brandYellow" />
+              <MapPin className="h-6 w-6 text-primary" />
               Find Us
             </h2>
             {/* Optional: a storefront photo can go here, same pattern as the map below (rounded-2xl, aspect-video, object-cover) */}
@@ -357,7 +357,7 @@ export default function Home() {
             <p className="text-ink/80 mb-4">{ADDRESS}</p>
             <a
               href={PHONE_TEL}
-              className="inline-flex items-center gap-2 bg-brandYellow text-ink font-semibold px-6 py-3 rounded-lg shadow-sm shadow-black/20 hover:brightness-95 hover:shadow-md hover:shadow-black/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className="inline-flex items-center gap-2 bg-primary text-ink font-semibold px-6 py-3 rounded-lg shadow-sm shadow-black/20 hover:brightness-95 hover:shadow-md hover:shadow-black/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               <Phone className="h-4 w-4" />
               {PHONE_DISPLAY}
@@ -370,7 +370,7 @@ export default function Home() {
       <footer className="border-t border-ink/10">
         <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-ink/60">
           <div className="flex items-center gap-2 font-medium text-ink">
-            <Sparkles className="h-4 w-4 text-brandYellow shrink-0" />
+            <Sparkles className="h-4 w-4 text-primary shrink-0" />
             {SHOP_NAME}
           </div>
           <p>&copy; {new Date().getFullYear()} {SHOP_NAME}. All rights reserved.</p>
