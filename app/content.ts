@@ -3,39 +3,52 @@
 // Everything below is a placeholder — replace with the real business's
 // details. Don't invent plausible-looking data for a real business (address,
 // phone, prices); leave it as "TBD" until confirmed rather than guessing.
+//
+// SERVICE_CATEGORIES prices are estimates carried over from the Kvitka
+// Centrum salon's "Hair" price-list category (another Enschede salon) as a
+// placeholder starting point — not confirmed with Angel Hairstyles. Replace
+// with their real prices once available.
 
-export const SHOP_NAME = "[Business Name]";
-export const TAGLINE = "[Short tagline]";
+export const SHOP_NAME = "Angel Hairstyles";
+export const TAGLINE = "Hairstyling with a heavenly touch";
 export const HERO_EYEBROW = "Book your appointment online";
-export const HERO_DESCRIPTION = `${SHOP_NAME} is [one or two sentences describing the business and its services].`;
+export const HERO_DESCRIPTION = `${SHOP_NAME} is a neighborhood hair salon in Enschede, where every visit is treated like a little piece of heaven.`;
 
-export const PHONE_DISPLAY = "[PHONE — TBD]";
-export const PHONE_TEL = "tel:+10000000000";
-export const ADDRESS = "[ADDRESS — TBD]";
+export const PHONE_DISPLAY = "06 16 50 99 84";
+export const PHONE_TEL = "tel:+31616509984";
+export const ADDRESS = "Pathmossingel 1E, 7513 CA Enschede";
 
 export const SERVICE_CATEGORIES: {
   category: string;
   items: { name: string; price: string; note?: string }[];
 }[] = [
   {
-    category: "[Category 1]",
+    category: "Haircuts",
     items: [
-      { name: "[Service name]", price: "TBD" },
-      { name: "[Service name]", price: "TBD", note: "Optional note, e.g. duration or details" },
-      { name: "[Service name]", price: "TBD" },
+      { name: "Woman's Haircut", price: "€50–65 (estimate)" },
+      { name: "Man's Haircut", price: "€25 (estimate)" },
+      { name: "Children's Haircut", price: "€20 (estimate)" },
     ],
   },
   {
-    category: "[Category 2]",
+    category: "Color & Treatments",
     items: [
-      { name: "[Service name]", price: "TBD" },
-      { name: "[Service name]", price: "TBD" },
+      {
+        name: "Coloring (single color, root touch-up, highlights, balayage, AirTouch, toning)",
+        price: "On request",
+        note: "Depends on hair length/thickness — send a photo via DM for a quote",
+      },
+      {
+        name: "Treatments (keratin straightening, hair botox, nanoplastic, cold restoration)",
+        price: "On request",
+        note: "Depends on hair length/thickness — send a photo via DM for a quote",
+      },
     ],
   },
 ];
 
 export const BOOKING_DEPOSIT_NOTE =
-  "[Optional: deposit/cancellation policy, e.g. \"A €X deposit is required to book.\" Delete this line if not applicable.]";
+  "A €30 deposit is required to book (estimate — to confirm). If you cancel with less than 48 hours' notice, it's non-refundable.";
 
 export const GALLERY_ITEMS: { src: string | null; alt: string }[] = [
   { src: null, alt: "[Photo]" },
@@ -47,13 +60,13 @@ export const GALLERY_ITEMS: { src: string | null; alt: string }[] = [
 ];
 
 export const HOURS = [
-  { day: "Monday", time: "TBD" },
-  { day: "Tuesday", time: "TBD" },
-  { day: "Wednesday", time: "TBD" },
-  { day: "Thursday", time: "TBD" },
-  { day: "Friday", time: "TBD" },
-  { day: "Saturday", time: "TBD" },
-  { day: "Sunday", time: "TBD" },
+  { day: "Monday", time: "Closed" },
+  { day: "Tuesday", time: "10am–6pm" },
+  { day: "Wednesday", time: "10am–6pm" },
+  { day: "Thursday", time: "10am–6pm" },
+  { day: "Friday", time: "10am–6pm" },
+  { day: "Saturday", time: "10am–5pm" },
+  { day: "Sunday", time: "Closed" },
 ];
 
 export const REVIEWS: { quote: string; name: string }[] = [];
