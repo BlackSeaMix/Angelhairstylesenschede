@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { JWT } from "google-auth-library";
-
-const CALENDAR_SCOPES = ["https://www.googleapis.com/auth/calendar.events"];
+import {
+  getCalendarEnv,
+  getCalendarAccessToken,
+  getBusyRanges,
+  rangesOverlap,
+} from "@/app/lib/google-calendar";
+import { BOOKING_DURATION_MINUTES } from "@/app/content";
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
@@ -22,11 +26,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Please fill in all required fields." }, { status: 400 });
   }
 
-  const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
-  const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n");
-  const calendarId = process.env.GOOGLE_CALENDAR_ID;
-
-  if (!clientEmail || !privateKey || !calendarId) {
+  const env = getCalendarEnv();
+  if (!env) {
     console.error("Booking received but Google Calendar isn't configured:", {
       name,
       contact,
@@ -45,14 +46,30 @@ export async function POST(req: NextRequest) {
   if (Number.isNaN(start.getTime())) {
     return NextResponse.json({ error: "Invalid date or time." }, { status: 400 });
   }
-  const end = new Date(start.getTime() + 60 * 60 * 1000); // default 1hr slot — service durations aren't set yet
+  const end = new Date(start.getTime() + BOOKING_DURATION_MINUTES * 60 * 1000);
 
   try {
-    const jwtClient = new JWT({ email: clientEmail, key: privateKey, scopes: CALENDAR_SCOPES });
-    const { token } = await jwtClient.getAccessToken();
+    const token = await getCalendarAccessToken(env.clientEmail, env.privateKey);
 
+    // Re-check for conflicts right before booking — the UI already hides
+    // booked slots, but this is the real guard against two people racing to
+    // book the same slot within seconds of each other.
+    const busy = await getBusyRanges(env.calendarId, token, start.toISOString(), end.toISOString());
+    if (busy.some((b) => rangesOverlap(start, end, new Date(b.start), new Date(b.end)))) {
+      return NextResponse.json(
+        { error: "That time was just booked by someone else — please pick another slot." },
+        { status: 409 }
+      );
+    }
+
+    // Note: this deliberately does NOT add `contact` as a calendar attendee.
+    // Google rejects attendee invites from a bare service account with
+    // "Service accounts cannot invite attendees without Domain-Wide
+    // Delegation of Authority" — which only exists for Google Workspace, not
+    // the personal Gmail calendars this template targets. The booker gets an
+    // "Add to Google Calendar" link in the UI instead (see page.tsx).
     const res = await fetch(
-      `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events`,
+      `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(env.calendarId)}/events`,
       {
         method: "POST",
         headers: {
